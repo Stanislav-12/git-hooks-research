@@ -1,0 +1,12 @@
+#!/bin/sh
+msg_file=$1
+msg=$(cat "$msg_file")
+pattern="^(feat|fix|docs|style|refactor|test|chore)(\([a-z0-9_-]+\))?: .+"
+if ! echo "$msg" | grep -Eq "$pattern"; then
+  echo "Помилка: повідомлення коміту не відповідає стандарту Conventional Commits."
+  echo "Отримано: $msg"
+  echo "Очікується формат: тип(scope): опис, де тип один з: feat, fix, docs, style, refactor, test, chore"
+  exit 1
+fi
+echo "Формат commit-message відповідає стандарту."
+exit 0

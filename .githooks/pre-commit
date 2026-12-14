@@ -1,0 +1,17 @@
+#!/bin/sh
+echo "Запуск pre-commit: перевірка кінцевих пробілів..."
+files=$(git diff --cached --name-only --diff-filter=ACM)
+found=0
+for f in $files; do
+  if grep -n ' $' "$f" > /dev/null 2>&1; then
+    echo "Помилка: у файлі $f знайдено рядки з пробілами в кінці:"
+    grep -n ' $' "$f"
+    found=1
+  fi
+done
+if [ $found -eq 1 ]; then
+  echo "Коміт заблоковано. Виправте форматування і спробуйте знову."
+  exit 1
+fi
+echo "Перевірку форматування пройдено."
+exit 0

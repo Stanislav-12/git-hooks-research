@@ -1,6 +1,6 @@
 #!/bin/sh
 echo "Запуск pre-push: пошук міток TODO/FIXME у відстежуваних файлах..."
-if git grep -nE "TODO|FIXME" -- . > /tmp/pre-push-matches.txt 2>/dev/null; then
+if git grep -nE "TODO|FIXME" -- . ':!.githooks' > /tmp/pre-push-matches.txt 2>/dev/null; then
   echo "Знайдено незавершені позначки у коді, push заблоковано:"
   cat /tmp/pre-push-matches.txt
   exit 1
